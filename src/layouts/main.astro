@@ -1,0 +1,40 @@
+---
+import '@/global.css';
+import Header from '@/components/header.astro';
+import Footer from '@/components/footer.astro';
+
+interface Props {
+	title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang='en'>
+	<head>
+		<meta charset='UTF-8' />
+		<meta name='viewport' content='width=device-width' />
+		<link rel='icon' type='image/svg+xml' href='/favicon.svg' />
+		<meta name='generator' content={Astro.generator} />
+
+		<!-- Styles -->
+		<link rel='preconnect' href='https://fonts.googleapis.com' />
+		<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
+		<link
+			href='https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap'
+			rel='stylesheet'
+		/>
+		<title>{title} - Al-Amin Firdows</title>
+	</head>
+	<body class="bg-zinc-900 w-screen h-screen">
+		<!-- Header -->
+		<Header />
+
+		<!-- Main content -->
+		<slot />
+
+		<!-- Footer -->
+		<Footer />
+	</body>
+</html>

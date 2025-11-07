@@ -1,8 +1,0 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-#app {
-	@apply bg-zinc-900 w-screen h-screen;
-}
-
