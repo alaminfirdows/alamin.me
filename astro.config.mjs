@@ -7,10 +7,25 @@ import cloudflare from "@astrojs/cloudflare"
 
 // https://astro.build/config
 export default defineConfig({
-  output: "static",
+  output: "hybrid",
   adapter: cloudflare(),
   vite: {
     plugins: [tailwindcss()],
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks: (id) => {
+            if (id.includes("node_modules")) {
+              if (id.includes("react")) return "react"
+              if (id.includes("@base-ui")) return "base-ui"
+              if (id.includes("lucide-react")) return "lucide"
+              return "vendor"
+            }
+          },
+        },
+      },
+      chunkSizeWarningLimit: 1000,
+    },
   },
   integrations: [react()],
 })
