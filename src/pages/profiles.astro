@@ -1,5 +1,26 @@
 ---
 import Layout from '@/layouts/main.astro';
+import { BentoCard } from '@/components/BentoCard';
+import { links } from '@/data/links';
 ---
 
-<Layout title='Profiles' className='bg-white'> Hello </Layout>
+<Layout title='Profiles' className='min-h-screen bg-gradient-to-b from-neutral-50 to-neutral-100 dark:from-neutral-950 dark:to-neutral-900'>
+  <div class='mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8'>
+    <div class='mb-12 text-center'>
+      <h1 class='text-4xl font-bold tracking-tight text-neutral-900 dark:text-white sm:text-5xl'>
+        Connect with me
+      </h1>
+      <p class='mt-4 text-lg text-neutral-600 dark:text-neutral-400'>
+        Find me across the web
+      </p>
+    </div>
+
+    <div class='grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
+      {
+        links.map((link) => (
+          <BentoCard client:load key={link.id} label={link.label} url={link.url} icon={link.icon} color={link.color || 'from-gray-600 to-gray-400'} />
+        ))
+      }
+    </div>
+  </div>
+</Layout>
